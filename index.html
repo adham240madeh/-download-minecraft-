@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta name="google-site-verification" content="eXPKREb-SIshc8-GLuGvsqWEfsr2iOvTC2Xc2oaNXQw" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ماين كرافت - تحميل اللعبة</title>
+
+  <!-- Load Tailwind CSS for responsive styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Arabic-friendly Google Fonts: Cairo & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    // Configure Tailwind theme extensions for rich emerald/forest/lime greens and Cairo font
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            emeraldDeep: '#021a0d',
+            forestDark: '#062c16',
+            emeraldCard: '#08381c',
+            limeGlow: '#4ade80',
+            emeraldBright: '#10b981',
+          },
+          boxShadow: {
+            'green-glow': '0 0 28px rgba(74, 222, 128, 0.28), inset 0 0 14px rgba(16, 185, 129, 0.16)',
+            'btn-glow': '0 10px 30px rgba(34, 197, 94, 0.45), 0 0 18px rgba(134, 239, 172, 0.35)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base full-screen green-on-green gradient surface */
+    html, body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 50% 15%, #0d4b26 0%, #052613 55%, #02140a 100%);
+      color: #ecfdf5;
+      overflow-x: hidden;
+    }
+
+    /* Subtle grid texture in emerald green */
+    .green-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(74, 222, 128, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(74, 222, 128, 0.06) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Gentle floating animation for the block illustration card */
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    .float-slow {
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+
+    /* Crisp pixelated rendering for the block canvas */
+    #blockSceneCanvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+  </style>
+</head>
+<body class="green-grid-bg flex flex-col justify-between min-h-screen w-full selection:bg-lime-400 selection:text-emerald-950">
+
+  <!-- Top Header Credit Bar -->
+  <header class="w-full pt-5 pb-2 px-4 flex justify-center items-center">
+    <div class="inline-flex items-center gap-2.5 px-5 py-2 rounded-full bg-emerald-950/80 border border-lime-400/40 shadow-green-glow backdrop-blur-sm">
+      <span class="w-2.5 h-2.5 rounded-sm bg-lime-400 shadow-[0_0_10px_#4ade80]"></span>
+      <span class="text-sm sm:text-base font-extrabold tracking-wide text-lime-300">من صنع <bdi dir="ltr">Adham mohamed madeh</bdi></span>
+    </div>
+  </header>
+
+  <!-- Main Centered Content Container -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 flex flex-col items-center justify-center gap-7 sm:gap-8">
+
+    <!-- Green Theme Title Badge -->
+    <div class="text-center space-y-2">
+      <div class="inline-block px-4 py-1 rounded-full bg-emerald-900/70 border border-emerald-400/35 text-xs sm:text-sm font-bold text-emerald-200">
+        ماين كرافت
+      </div>
+      <h1 dir="ltr" class="text-3xl sm:text-5xl font-black text-white tracking-wide drop-shadow-[0_2px_14px_rgba(74,222,128,0.25)]">
+        minecraft
+      </h1>
+    </div>
+
+    <!-- Framed Custom Minecraft-Inspired Block Landscape Illustration -->
+    <section aria-label="صورة لعبة ماين كرافت" class="w-full max-w-2xl float-slow">
+      <div class="relative rounded-3xl p-2.5 sm:p-3.5 bg-gradient-to-br from-lime-400/45 via-emerald-500/30 to-emerald-950/90 border border-lime-300/50 shadow-green-glow">
+        <!-- Inner Frame -->
+        <div class="relative rounded-2xl overflow-hidden bg-emerald-950 border border-emerald-400/30 aspect-[16/10] w-full">
+          <!-- Responsive HTML5 Canvas drawing crisp voxel/block grass, trees, hills, and emerald sky -->
+          <canvas id="blockSceneCanvas" class="w-full h-full block"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prominent Download Action Area -->
+    <section aria-label="زر التحميل" class="w-full flex flex-col items-center justify-center gap-3 pt-1">
+      <a
+        id="downloadBtn"
+        href="https://drive.google.com/file/d/1UpMBo7Wb8AsAJDVZgr7MpZoyaWBzUFYx/view?usp=sharing"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group relative w-full sm:w-auto min-w-[280px] sm:min-w-[360px] px-7 sm:px-10 py-4 sm:py-5 rounded-2xl bg-gradient-to-r from-emerald-500 via-green-500 to-lime-400 text-emerald-950 font-black text-lg sm:text-2xl text-center border-2 border-lime-200 shadow-btn-glow hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-3 cursor-pointer"
+      >
+        <!-- Inline SVG Download Icon -->
+        <svg class="w-6 h-6 sm:w-7 sm:h-7 shrink-0 text-emerald-950 transition-transform duration-200 group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span>تنزيل لعبة مساحتها 416 ميجا</span>
+      </a>
+
+      <!-- Non-intrusive status / feedback area (never uses alert()) -->
+      <div id="statusMessage" class="min-h-[1.5rem] text-xs sm:text-sm font-semibold text-lime-300/90 text-center" role="status" aria-live="polite"></div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Footer Credit Bar -->
+  <footer class="w-full py-4 px-4 text-center border-t border-emerald-500/20 bg-emerald-950/60 backdrop-blur-sm">
+    <p class="text-sm sm:text-base font-extrabold text-lime-300">من صنع <bdi dir="ltr">Adham mohamed madeh</bdi></p>
+  </footer>
+
+  <script>
+    /**
+     * Draws a crisp, stylized Minecraft-inspired block landscape on the canvas
+     * using shades of emerald, forest green, and lime green.
+     */
+    function renderBlockLandscape() {
+      try {
+        const canvas = document.getElementById('blockSceneCanvas');
+        if (!canvas) return;
+
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+
+        // Logical pixel grid resolution for crisp blocky/voxel aesthetic
+        const logicalWidth = 320;
+        const logicalHeight = 200;
+        canvas.width = logicalWidth;
+        canvas.height = logicalHeight;
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        ctx.imageSmoothingEnabled = false;
+
+        // 1. Green-tinted sky gradient (top to horizon)
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, 125);
+        skyGrad.addColorStop(0, '#042914');
+        skyGrad.addColorStop(0.55, '#0b4d25');
+        skyGrad.addColorStop(1, '#167a3b');
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, logicalWidth, 130);
+
+        // 2. Blocky sun / emerald orb in the sky
+        ctx.fillStyle = '#bef264';
+        ctx.fillRect(244, 20, 28, 28);
+        ctx.fillStyle = '#ecfccb';
+        ctx.fillRect(248, 24, 12, 12);
+
+        // 3. Distant blocky clouds in soft mint/lime
+        const drawBlockCloud = (x, y, scale = 1) => {
+          ctx.fillStyle = 'rgba(187, 247, 208, 0.28)';
+          ctx.fillRect(x, y + 6 * scale, 48 * scale, 10 * scale);
+          ctx.fillRect(x + 10 * scale, y, 26 * scale, 8 * scale);
+          ctx.fillStyle = 'rgba(134, 239, 172, 0.22)';
+          ctx.fillRect(x + 4 * scale, y + 12 * scale, 42 * scale, 4 * scale);
+        };
+        drawBlockCloud(26, 22, 1);
+        drawBlockCloud(125, 34, 0.85);
+
+        // Helper to draw a single 16x16 blocky terrain tile (grass top + soil/emerald body)
+        const blockSize = 16;
+
+        const drawGrassBlock = (gx, gy, topShade = '#4ade80', sideShade = '#15803d', deepShade = '#064e24') => {
+          const px = gx * blockSize;
+          const py = gy * blockSize;
+
+          // Deep block base
+          ctx.fillStyle = deepShade;
+          ctx.fillRect(px, py, blockSize, blockSize);
+
+          // Mid green block body
+          ctx.fillStyle = sideShade;
+          ctx.fillRect(px, py, blockSize - 2, blockSize - 2);
+
+          // Grass cap on top
+          ctx.fillStyle = topShade;
+          ctx.fillRect(px, py, blockSize, 5);
+
+          // Bright lime highlight pixel on top-left
+          ctx.fillStyle = '#a3e635';
+          ctx.fillRect(px + 1, py + 1, 5, 2);
+
+          // Subtle pixel detail inside block
+          ctx.fillStyle = 'rgba(187, 247, 208, 0.14)';
+          ctx.fillRect(px + 4, py + 8, 2, 2);
+          ctx.fillRect(px + 10, py + 11, 2, 2);
+        };
+
+        // 4. Stepped blocky hills in background
+        for (let gx = 0; gx < 20; gx++) {
+          let hillTopRow = 7;
+          if (gx >= 2 && gx <= 6) hillTopRow = 5;
+          else if (gx >= 7 && gx <= 10) hillTopRow = 6;
+          else if (gx >= 11 && gx <= 16) hillTopRow = 4;
+          else if (gx >= 17) hillTopRow = 6;
+
+          for (let gy = hillTopRow; gy < 13; gy++) {
+            const isSurface = gy === hillTopRow;
+            drawGrassBlock(
+              gx,
+              gy,
+              isSurface ? '#22c55e' : '#15803d',
+              '#14532d',
+              '#052e16'
+            );
+          }
+        }
+
+        // Helper to draw a blocky tree (wood trunk + layered green leaf blocks)
+        const drawBlockTree = (trunkCol, groundRow, heightBlocks = 3) => {
+          const trunkPxX = trunkCol * blockSize + 5;
+          const groundPxY = groundRow * blockSize;
+
+          // Trunk (dark forest bark)
+          for (let i = 1; i <= heightBlocks; i++) {
+            const ty = groundPxY - i * blockSize;
+            ctx.fillStyle = '#14532d';
+            ctx.fillRect(trunkPxX, ty, 6, blockSize);
+            ctx.fillStyle = '#166534';
+            ctx.fillRect(trunkPxX + 1, ty, 2, blockSize);
+          }
+
+          // Canopy blocks
+          const crownTopY = groundPxY - (heightBlocks + 2) * blockSize;
+          const drawLeafCluster = (cx, cy, w, h, color) => {
+            ctx.fillStyle = color;
+            ctx.fillRect(cx, cy, w, h);
+          };
+
+          // Back/darker foliage layer
+          drawLeafCluster(trunkPxX - 15, crownTopY + 6, 36, 18, '#15803d');
+          // Main lush foliage layer
+          drawLeafCluster(trunkPxX - 11, crownTopY, 28, 16, '#22c55e');
+          // Top bright lime foliage cap
+          drawLeafCluster(trunkPxX - 7, crownTopY - 4, 20, 8, '#4ade80');
+          // Crisp highlights
+          ctx.fillStyle = '#bef264';
+          ctx.fillRect(trunkPxX - 5, crownTopY - 2, 6, 3);
+          ctx.fillRect(trunkPxX - 9, crownTopY + 3, 4, 3);
+        };
+
+        // Place blocky trees on hills & foreground
+        drawBlockTree(4, 5, 3);
+        drawBlockTree(14, 4, 3);
+        drawBlockTree(17, 6, 2);
+
+        // 5. Foreground lush grass & emerald block ground
+        for (let gx = 0; gx < 20; gx++) {
+          for (let gy = 8; gy < 13; gy++) {
+            drawGrassBlock(
+              gx,
+              gy,
+              gy === 8 ? '#4ade80' : '#22c55e',
+              '#166534',
+              '#052e16'
+            );
+          }
+        }
+
+        // Small decorative grass tufts & flowers on top row
+        const tufts = [1, 3, 6, 11, 13, 18];
+        tufts.forEach((col) => {
+          const x = col * blockSize + 4;
+          const y = 8 * blockSize - 5;
+          ctx.fillStyle = '#86efac';
+          ctx.fillRect(x, y, 2, 5);
+          ctx.fillRect(x + 4, y + 1, 2, 4);
+          ctx.fillRect(x + 8, y - 1, 2, 6);
+        });
+      } catch (err) {
+        console.error('Error rendering block landscape:', err);
+      }
+    }
+
+    // Attach subtle interactive feedback on the download button without blocking navigation
+    function initDownloadInteraction() {
+      try {
+        const btn = document.getElementById('downloadBtn');
+        const statusEl = document.getElementById('statusMessage');
+        if (!btn || !statusEl) return;
+
+        btn.addEventListener('click', () => {
+          statusEl.textContent = 'جاري فتح رابط التحميل...';
+        });
+      } catch (err) {
+        console.error('Error attaching button listener:', err);
+      }
+    }
+
+    // Start rendering on load and keep canvas responsive on resize
+    window.addEventListener('load', () => {
+      renderBlockLandscape();
+      initDownloadInteraction();
+    });
+
+    window.addEventListener('resize', () => {
+      renderBlockLandscape();
+    });
+  </script>
+</body>
+</html>
